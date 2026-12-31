@@ -39,7 +39,7 @@ jobs:
         working-directory: openwrt
         run: |
           cp ../.config .config
-          cp -r ../files files
+          [ -d ../files ] && cp -rf ../files files || true
           make defconfig
           grep -E 'CONFIG_TARGET.*netcore|luci-nginx|uhttpd' .config | head -20
       - name: Download
