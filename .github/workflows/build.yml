@@ -27,7 +27,7 @@ jobs:
             [ -f "$p" ] && git apply "$p" || echo "patch failed: $p"
           done
           bash devices/common/diy.sh || true
-          bash devices/mediatek_filogic/diy.sh || true; sed -i "s/^REVISION:=.*/REVISION:=r$(date +%Y%m%d)/" include/version.mk; grep '^REVISION' include/version.mk
+          bash devices/mediatek_filogic/diy.sh || true; sed -i "s/^REVISION:=.*/REVISION:=r$(date +%Y%m%d)-$(date +%Y%m%d)/" include/version.mk; grep '^REVISION' include/version.mk
           # 512M layout: ubi 0x580000/0x1ea00000
           sed -i 's/reg = <0x0580000 0x7280000>/reg = <0x0580000 0x1ea00000>/' target/linux/mediatek/dts/mt7986a-netcore-n60-pro.dts
           grep -A2 'label = "ubi"' target/linux/mediatek/dts/mt7986a-netcore-n60-pro.dts
